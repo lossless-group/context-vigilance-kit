@@ -5,7 +5,7 @@ maturity: Experimental
 mode: journey
 order: 12
 date_created: 2026-10-05
-date_modified: 2026-10-05
+date_modified: 2026-12-26
 authors:
   - Michael Staton
 augmented_with:
@@ -26,8 +26,9 @@ Agents don't remember between sessions, and people forget over a weekend. Re-der
 
 - Write it while the details are fresh, not tomorrow.
 - *Load first* is the most valuable section: three to five links.
+- Test it on someone with no memory of the work. Give a fresh agent the repo path and ask where things stand, what's next, and how it will know the step worked. Whatever it can't answer from the files, the handoff forgot.
 - Date-prefixed filenames sort themselves: `2026-10-05_Payment-Retry.md`.
 
 ## In the kit
 
-`/cv:reflect` writes one. `/cv:kickoff` reads the newest one first.
+`/cv:reflect` writes one, then runs that check, called the walk test, when work is left to pick up. `/cv:kickoff` reads the newest one first.

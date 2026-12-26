@@ -11,4 +11,6 @@ Create a **handoff** titled `$ARGUMENTS` by following the `new` skill exactly (`
 
 No title given? Use a short name for the work this session was on.
 
+When it's written, offer to run [the walk test](../context-vigilance/references/walk-test.md): a fresh reader tries to pick the work up from the files alone. It's the quickest way to find what the handoff forgot to say.
+
 Everything else (finding `context-v/`, the template, minting `site_uuid` and `hex_code`, the filename, the checklist) is the `new` skill's job. This shortcut exists only so people can type `/cv:handoff`.

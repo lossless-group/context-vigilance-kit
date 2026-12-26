@@ -28,6 +28,8 @@ Copy this into your reply and tick as you go:
 - [ ] **Release (only if asked, or the user agrees it's a release):** found where the repo keeps its version (package manifest, plugin manifest, tags); don't assume. Bumped it, wrote release notes from the changelog entries since the last tag, tagged.
 - [ ] **Re-checked** that every new or edited doc's frontmatter parses, has its folder's `type`, and has no placeholders left
       → if not, fix it before committing
+- [ ] **Walk test**, if work is left for someone to pick up: a fresh reader with no memory of this session answered "where am I, what's half-done, what's next, how will I know it worked" from the files alone. How: [the walk test](../context-vigilance/references/walk-test.md)
+      → if an answer was missing or wrong, fix the doc, not the reader, then ask a new one
 - [ ] **Commit**, using the repo's own convention if it has one, otherwise [references/ship-commit.md](references/ship-commit.md): `ship(feature, <capability>): <what someone can now do>`
       → if the changelog or handoff isn't staged, go back and stage it
 - [ ] **Push.** Said which branch is going to which remote first. Never force-push. Confirm before pushing straight to a default or protected branch.
@@ -36,5 +38,5 @@ Copy this into your reply and tick as you go:
 ## Notes
 
 - **exact:** the order (docs before commit), honest status, ask before anything outward-facing, no force-push.
-- **open:** what to say in the as-built, changelog, and handoff.
+- **open:** whether the cycle needs a walk test (skip it for small or fully finished work, and say you did); what to say in the as-built, changelog, and handoff.
 - `reflect` without a target works at the end of any session: skip the as-built step and write the handoff.
