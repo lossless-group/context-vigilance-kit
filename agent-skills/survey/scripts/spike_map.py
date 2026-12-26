@@ -53,7 +53,8 @@ def tally(docs, today):
     for d in docs:
         buckets[d["bucket"]] = buckets.get(d["bucket"], 0) + 1
         fresh[age_band(d["updated"], today)] += 1
-        tasks += d.get("tasks_open_count", 0)
+        if d.get("task_folder"):  # the same definition Board, Ledger and SURVEY.md use
+            tasks += d.get("tasks_open_count", 0)
         stale += "stale" in d["flags"]
     return {"n": len(docs), "buckets": buckets, "fresh": fresh, "tasks": tasks, "stale": stale}
 

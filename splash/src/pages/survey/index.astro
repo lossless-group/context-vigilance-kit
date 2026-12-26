@@ -5,9 +5,8 @@ import { REPO_URL } from '@lib/repo';
 import CommandSteps from '@components/CommandSteps.astro';
 
 const base = import.meta.env.BASE_URL;
-// The survey is on the development branch until /cv:survey ships in a release.
-const SURVEY_SRC = `${REPO_URL}/tree/development/agent-skills/survey`;
-const SPEC = `${REPO_URL}/blob/development/context-v/specs/Survey-a-Scoped-Dashboard-of-Context-V.md`;
+const SURVEY_SRC = `${REPO_URL}/tree/master/agent-skills/survey`;
+const SPEC = `${REPO_URL}/blob/master/context-v/specs/Survey-a-Scoped-Dashboard-of-Context-V.md`;
 const IK = 'https://ik.imagekit.io/xvpgfijuw/context-vigilance-kit/survey-dashboard-spikes';
 
 const SCOPES = [
@@ -64,7 +63,7 @@ const JOBS = [
     <span data-pagefind-meta="kind:Guide" hidden></span>
     <div class="container">
       <header class="page__header">
-        <p class="folio" data-num="§ 04" data-pagefind-ignore>Survey · in development</p>
+        <p class="folio" data-num="§ 04" data-pagefind-ignore>Survey</p>
         <h1>See the state of your context.</h1>
         <p class="page__lede">
           Graphify maps your code. The survey maps your <code>context-v/</code> folders: one command
@@ -140,18 +139,17 @@ const JOBS = [
       </section>
 
       <section class="gs" aria-labelledby="run">
-        <h2 id="run" class="gs__h"><span class="gs__num mono">4</span> Run it today</h2>
+        <h2 id="run" class="gs__h"><span class="gs__num mono">4</span> Run it</h2>
         <p class="gs__lede">
-          The survey will ship as <code>/cv:survey</code>. Until then it's three Python scripts on the
-          kit's development branch, standard library only:
+          In Claude Code, type <code>/cv:survey</code>. Your agent runs the scan, gives you the board, and
+          names the few things that most need attention. In other tools, ask for the survey skill.
+          Installed the kit before December 26, 2026? The command reaches you with the next release.
         </p>
         <div class="gs__grid">
           <article class="card">
-            <p class="eyebrow">From a clone of the kit</p>
+            <p class="eyebrow">Without an agent</p>
             <CommandSteps steps={[
-              { cmd: 'python3 agent-skills/survey/scripts/scan.py ~/code/your-repo', note: 'Scan. Writes survey.json to context-v/extra/survey/, which the practice already gitignores.' },
-              { cmd: 'python3 agent-skills/survey/scripts/report.py <that survey.json>', note: 'SURVEY.md: the same picture, sized for an agent to read.' },
-              { cmd: 'python3 agent-skills/survey/scripts/spike_board.py <that survey.json>', note: 'The Board page. spike_ledger.py and spike_map.py make the other two.' },
+              { cmd: 'python3 agent-skills/survey/scripts/survey.py ~/code/your-repo', note: 'From a clone of the kit. Needs Python 3 and nothing else. Writes to context-v/extra/survey/ in that repo, which git ignores, and prints the page to open.' },
             ]} />
           </article>
           <article class="card">
@@ -163,8 +161,8 @@ const JOBS = [
             </p>
             <p class="card__note">
               Read the <a href={SPEC} target="_blank" rel="noopener">spec</a> or the
-              <a href={SURVEY_SRC} target="_blank" rel="noopener">source</a>. The three pages are spikes,
-              being merged into one.
+              <a href={SURVEY_SRC} target="_blank" rel="noopener">source</a>. The three
+              pages link to each other.
             </p>
           </article>
         </div>

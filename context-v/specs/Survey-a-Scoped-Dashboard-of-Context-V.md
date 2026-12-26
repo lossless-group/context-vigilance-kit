@@ -6,16 +6,16 @@ description: "Spec for /cv:survey: scope resolution across a tree of repos, a de
 summary: "Product spec (VP Product voice) for a scan-then-render command that builds a dashboard, task list, and global map over the context-v/ folders in a chosen scope (one repo, a subtree, a lineage, or a whole tree). Read before building or changing the survey scripts; spikes live in agent-skills/survey/ and are compared in the Spikes section."
 publish: true
 date_created: 2026-10-28
-date_modified: 2026-10-28
+date_modified: 2026-12-26
 date_authored_initial_draft: 2026-10-28
-date_authored_current_draft: 2026-10-28
+date_authored_current_draft: 2026-12-26
 date_authored_final_draft:
 authors:
   - Michael Staton
 augmented_with:
   - Claude Code on Claude Opus 5.5
-at_semantic_version: 0.0.2.0
-status: Draft
+at_semantic_version: 0.0.3.0
+status: Partially-Shipped
 tags:
   - Context-Vigilance
   - Dashboards
@@ -27,6 +27,17 @@ hex_code: 3joaat
 ---
 
 # Survey: a Scoped Dashboard of context-v
+
+## As built (2026-12-26)
+
+`/cv:survey` is in the kit. `scripts/survey.py` runs the scan, writes `SURVEY.md`, and writes three pages that link to each other. The rest of this doc is the design as written in October; where they differ, this section wins.
+
+- **Three linked pages, not one merged page.** The Board, Ledger and Map already worked. Links between them, carrying the chosen repo and color mode, gave most of what a merge would.
+- **One count for open tasks.** All three pages and `SURVEY.md` count checkboxes in task folders only. Map used to count every folder.
+- **The renderers keep their `spike_` filenames.** `context-v-corpus/scripts/refresh-survey.sh` calls them by name.
+- **Results always ignored by git.** The default output folder writes its own `.gitignore`.
+
+**Not done, and not planned until someone misses it:** one shared color per status across the pages, Map's totals following the repo picker, comparing two surveys, and a CTO tab.
 
 ## Why Care?
 

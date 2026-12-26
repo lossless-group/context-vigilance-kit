@@ -524,7 +524,7 @@ def publishable(repo_list, docs, root, github_public=False):
 
 # ── main ────────────────────────────────────────────────────────────────────
 
-def main(argv=None):
+def parser():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("path", nargs="?", default=".")
     ap.add_argument("--scope", choices=["repo", "tree", "lineage"])
@@ -538,7 +538,11 @@ def main(argv=None):
                     help="safe to publish: drop private docs and client/collaborator repos, relative paths only")
     ap.add_argument("--github-public", action="store_true",
                     help="with --public: keep only repos GitHub lists as public, and link docs there (needs gh)")
-    args = ap.parse_args(argv)
+    return ap
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
 
     started = dt.datetime.now()
     root = nearest_repo(args.path) or os.path.abspath(args.path)

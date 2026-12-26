@@ -55,6 +55,7 @@ Each command puts the agent in a role. In Claude Code you type them; in other to
 | `/cv:implement <plan>` | lead engineer | Builds one signed-off spec or plan, verifying each step by running it, and closes its status honestly |
 | `/cv:loop <plan>` | VP of engineering | Builds a bigger one with subagents, under *your* process, written down once in `context-v/loops/` |
 | `/cv:reflect` | close out | Writes the as-built state, files issues, a changelog entry, and a handoff, keeps the indexes current, checks with a fresh reader that someone could pick up what's left, then commits and pushes |
+| `/cv:survey` | see the whole board | Scans every `context-v/` in a repo, or in a tree of repos, into a board, a ledger, and a map: what's in flight, stuck, stale, or finished but never closed. Reads only |
 | `/cv:upgrade` | upgrade | Pulls the latest kit, however it was installed, says what changed, and offers (never forces) to bring your docs up to new conventions |
 
 **One check runs on its own.** Before your agent writes to `context-v/`, the plugin checks that the frontmatter parses, has the folder's `type`, a title, valid dates, and well-formed, unchanged IDs. If not, the write is blocked with a message saying exactly what to fix. Everything else is judgment, and stays that way. (Needs `python3`; without it the check just doesn't run.)
